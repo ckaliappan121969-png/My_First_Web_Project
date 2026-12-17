@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head><body><!-- HEADER -->
+
+<header id="home">
+
+    <h1>My Profile</h1>
+
+    <p>WELCOME TO MY PERSONAL WEBPAGE :)</p>
+
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="#about" class="active">About</a>
+
+    <a href="#skills">Skills</a>
+
+    <a href="#projects">Projects</a>
+
+    <a href="#contact">Contact</a>
+
+</nav>
+
+
+<main>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <h2>About Me</h2>
+
+        <p>
+            Hello! I am a Computer Science student.
+            I am interested in web development and programming.
+            This is my personal profile website.
+        </p>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <h2>My Skills</h2>
+
+        <div class="skills">
+
+            <button class="skill" onclick="showSkill('HTML')">
+                HTML
+            </button>
+
+            <button class="skill" onclick="showSkill('CSS')">
+                CSS
+            </button>
+
+            <button class="skill" onclick="showSkill('Java')">
+                Java
+            </button>
+
+            <button class="skill" onclick="showSkill('JavaScript')">
+                JavaScript
+            </button>
+
+            <button class="skill" onclick="showSkill('Python')">
+                Python
+            </button>
+
+        </div>
+
+        <div id="skill-info"></div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <h2>My Projects</h2>
+
+        <div class="projects">
+
+            <details class="card">
+
+                <summary>
+
+                    <h3>Project 1</h3>
+
+                    <p>Personal Profile Website using HTML and CSS.</p>
+
+                </summary>
+
+                <div class="project-more">
+
+                    <p>
+                        This project is created using HTML and CSS.
+                        It displays personal information, skills
+                        and contact details.
+                    </p>
+
+                </div>
+
+            </details>
+
+
+            <details class="card">
+
+                <summary>
+
+                    <h3>Project 2</h3>
+
+                    <p>Library Management System using PHP and MySQL.</p>
+
+                </summary>
+
+                <div class="project-more">
+
+                    <p>
+                        This project helps manage library books,
+                        student details and book issue and return
+                        operations.
+                    </p>
+
+                </div>
+
+            </details>
+
+
+            <details class="card">
+
+                <summary>
+
+                    <h3>Project 3</h3>
+
+                    <p>Student Management System using Web Technologies.</p>
+
+                </summary>
+
+                <div class="project-more">
+
+                    <p>
+                        This project manages student information
+                        and helps organize student records.
+                    </p>
+
+                </div>
+
+            </details>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <h2>Contact Me</h2>
+
+        <p>Ph-No: 1234567890</p>
+
+        <p>Email: Priya@gmail.com</p>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>Copyright 2026 My Profile</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // SKILL BUTTON RESPONSE
+
+    function showSkill(skill) {
+
+        const info = document.getElementById("skill-info");
+
+        const buttons = document.querySelectorAll(".skill");
+
+        const descriptions = {
+
+            HTML: "HTML is used to create the structure of a webpage.",
+
+            CSS: "CSS is used to style and design webpages.",
+
+            Java: "Java is a programming language used to develop applications.",
+
+            JavaScript: "JavaScript makes websites interactive and dynamic.",
+
+            Python: "Python is a programming language used for web development, automation and data science."
+
+        };
+
+        info.innerHTML = "<h3>" + skill + "</h3><p>" + descriptions[skill] + "</p>";
+
+        info.classList.add("show");
+
+        buttons.forEach(button => {
+
+            button.classList.remove("selected");
+
+            if (button.textContent.trim() === skill) {
+
+                button.classList.add("selected");
+
+            }
+
+        });
+
+    }
+
+
+    // NAVIGATION ACTIVE HIGHLIGHT
+
+    const navLinks = document.querySelectorAll("nav a");
+
+    navLinks.forEach(link => {
+
+        link.addEventListener("click", function() {
+
+            navLinks.forEach(item => {
+
+                item.classList.remove("active");
+
+            });
+
+            this.classList.add("active");
+
+        });
+
+    });
+
+</script>
+
+</body></html>

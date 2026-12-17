@@ -1,0 +1,324 @@
+/* =====================================
+
+1. UNIVERSAL SELECTOR
+   ===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  }
+
+/* =====================================
+2. BODY
+===================================== */
+
+body {
+font-family: Arial, sans-serif;
+font-size: 16px;
+font-weight: normal;
+line-height: 1.6;
+background-color: #f2f2f2;
+color: #333;
+padding: 20px;
+}
+
+/* =====================================
+3. HEADER
+===================================== */
+
+header {
+background: linear-gradient(135deg, #3498db, #8e9eab);
+color: white;
+padding: 35px;
+text-align: center;
+border: 2px solid #3498db;
+border-radius: 12px;
+margin-bottom: 15px;
+}
+
+h1 {
+font-size: 34px;
+font-weight: bold;
+margin-bottom: 10px;
+}
+
+header p {
+color: white;
+}
+
+/* =====================================
+4. NAVIGATION BAR
+===================================== */
+
+nav {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 20px;
+padding: 18px;
+background-color: #252b48;
+border-radius: 10px;
+margin-bottom: 20px;
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+nav a {
+color: white;
+text-decoration: none;
+font-weight: bold;
+padding: 10px 18px;
+border-radius: 8px;
+transition: 0.3s;
+}
+
+nav a:hover {
+background-color: #526d82;
+transform: translateY(-3px);
+}
+
+/* Active Navigation */
+
+nav a.active {
+background-color: #3498db;
+color: white;
+box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* =====================================
+5. SECTIONS
+===================================== */
+
+section {
+background-color: white;
+margin: 20px 0;
+padding: 30px;
+border: 1px solid #ddd;
+border-radius: 12px;
+transition: 0.3s;
+scroll-margin-top: 85px;
+}
+
+section:hover {
+box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+color: #252b48;
+font-size: 25px;
+font-weight: bold;
+margin-bottom: 20px;
+}
+
+h3 {
+color: #394867;
+font-size: 20px;
+margin-bottom: 10px;
+}
+
+p {
+color: #333;
+font-size: 16px;
+line-height: 1.7;
+margin-bottom: 10px;
+}
+
+/* =====================================
+6. SKILLS - FLEXBOX
+===================================== */
+
+.skills {
+display: flex;
+justify-content: center;
+align-items: center;
+flex-wrap: wrap;
+gap: 18px;
+}
+
+.skill {
+background-color: #526d82;
+color: white;
+padding: 14px 28px;
+border: none;
+border-radius: 8px;
+font-size: 16px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.skill:hover {
+background-color: #3498db;
+transform: scale(1.1);
+}
+
+/* Selected Skill */
+
+.skill.selected {
+background-color: #252b48;
+outline: 3px solid #3498db;
+}
+
+/* Skill Information */
+
+#skill-info {
+margin-top: 20px;
+padding: 15px;
+background-color: #eaf4fc;
+border-left: 5px solid #3498db;
+border-radius: 8px;
+display: none;
+}
+
+#skill-info.show {
+display: block;
+}
+
+/* =====================================
+7. PROJECTS - CSS GRID
+===================================== */
+
+.projects {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+}
+
+.card {
+background-color: white;
+padding: 25px;
+border: 1px solid #ddd;
+border-radius: 12px;
+box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+transition: 0.3s;
+}
+
+.card:hover {
+transform: translateY(-8px);
+box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Project Details */
+
+.card summary {
+cursor: pointer;
+list-style-position: inside;
+font-weight: bold;
+}
+
+.card summary p {
+font-weight: normal;
+}
+
+.project-more {
+margin-top: 15px;
+padding-top: 12px;
+border-top: 1px solid #ddd;
+}
+
+/* =====================================
+8. CONTACT
+===================================== */
+
+#contact {
+background-color: #ffffff;
+}
+
+/* =====================================
+9. FOOTER
+===================================== */
+
+footer {
+text-align: center;
+padding: 22px;
+background-color: #252b48;
+color: white;
+margin-top: 25px;
+border-radius: 10px;
+}
+
+footer p {
+color: white;
+}
+
+/* =====================================
+10. TABLET RESPONSIVE DESIGN
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+body {
+    padding: 12px;
+}
+
+.projects {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+h1 {
+    font-size: 28px;
+}
+
+nav {
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    padding: 8px 12px;
+}
+
+}
+
+/* =====================================
+11. MOBILE RESPONSIVE DESIGN
+===================================== */
+
+@media screen and (max-width: 480px) {
+
+body {
+    padding: 8px;
+}
+
+header {
+    padding: 22px 10px;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 21px;
+}
+
+nav {
+    flex-direction: column;
+    gap: 5px;
+}
+
+nav a {
+    width: 100%;
+    text-align: center;
+}
+
+section {
+    padding: 18px;
+}
+
+.skills {
+    flex-direction: column;
+}
+
+.skill {
+    width: 80%;
+}
+
+.projects {
+    grid-template-columns: 1fr;
+}
+
+}
